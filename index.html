@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickKit — Small tools, big convenience</title>
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --bg-color: #f8fafc; --card-bg: #ffffff; --text-main: #0f172a;
+            --text-muted: #64748b; --border-color: #e2e8f0; --primary: #2563eb;
+            --primary-hover: #1d4ed8; --input-bg: #f1f5f9;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0b0f19; --card-bg: #111827; --text-main: #f8fafc;
+            --text-muted: #94a3b8; --border-color: #1e293b; --primary: #3b82f6;
+            --primary-hover: #2563eb; --input-bg: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-color); color: var(--text-main); transition: 0.3s; line-height: 1.5; }
+        header { border-bottom: 1px solid var(--border-color); background: var(--card-bg); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.25rem; }
+        .logo-badge { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; }
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .search-box { display: flex; align-items: center; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.4rem 0.75rem; }
+        .search-box input { border: none; background: transparent; color: var(--text-main); outline: none; width: 160px; font-size: 0.9rem; }
+        .theme-btn { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.45rem 0.75rem; border-radius: 8px; cursor: pointer; }
+        .hero { max-width: 1100px; margin: 2.5rem auto 1.5rem; padding: 0 1.5rem; }
+        .subtitle { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); font-weight: 700; }
+        .hero h1 { font-size: 2rem; margin: 0.3rem 0; }
+        .hero p { color: var(--text-muted); }
+        .grid { max-width: 1100px; margin: 0 auto 4rem; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; }
+        .card-title { font-size: 1.15rem; font-weight: 600; }
+        .tag { font-size: 0.75rem; background: var(--input-bg); color: var(--text-muted); padding: 3px 8px; border-radius: 6px; }
+        .card-desc { font-size: 0.9rem; color: var(--text-muted); }
+        input[type="text"], input[type="number"], input[type="date"], textarea { width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-main); font-size: 0.9rem; outline: none; }
+        textarea { resize: vertical; min-height: 90px; }
+        .btn { background: var(--primary); color: white; border: none; padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; }
+        .btn:hover { background: var(--primary-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+        .result-box { background: var(--input-bg); padding: 0.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500; word-break: break-all; text-align: center; border: 1px dashed var(--border-color); }
+        #qrcode { display: flex; justify-content: center; margin-top: 0.5rem; }
+        #qrcode img { border: 8px solid white; border-radius: 8px; }
+        .stats-row { display: flex; justify-content: space-around; background: var(--input-bg); padding: 0.6rem; border-radius: 8px; font-size: 0.85rem; }
+        .row-2 { display: flex; gap: 0.5rem; }
+        #no-results { display: none; text-align: center; padding: 3rem; color: var(--text-muted); grid-column: 1 / -1; }
+        footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><div class="logo-badge">Q</div><span>QuickKit</span></div>
+            <div class="nav-actions">
+                <div class="search-box"><input type="text" id="searchInput" placeholder="Search tools..." onkeyup="filterTools()"></div>
+                <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="subtitle">Curated for everyday use</div>
+        <h1>Explore the toolbox</h1>
+        <p>Small tools, big convenience. Fast, private, and works right in your browser.</p>
+    </section>
+    <main class="grid" id="toolsGrid">
+        <div class="card tool-card" data-keywords="password generator security random">
+            <div class="card-header"><span class="card-title">🔐 Password Generator</span><span class="tag">Security</span></div>
+            <p class="card-desc">Create strong, unbreakable passwords in one click.</p>
+            <div class="row-2">
+                <input type="number" id="passLen" value="14" min="6" max="32">
+                <button class="btn" onclick="generatePassword()">Generate</button>
+            </div>
+            <div class="result-box" id="passResult">Click Generate</div>
+            <button class="btn btn-outline" onclick="copyText('passResult')">Copy Password</button>
+        </div>
+
+        <div class="card tool-card" data-keywords="qr code generator link url text">
+            <div class="card-header"><span class="card-title">📱 QR Code Generator</span><span class="tag">Utility</span></div>
+            <p class="card-desc">Turn any website link or text into a scannable QR code.</p>
+            <input type="text" id="qrText" placeholder="Enter URL or text...">
+            <button class="btn" onclick="generateQR()">Create QR Code</button>
+            <div id="qrcode"></div>
+        </div>
+
+        <div class="card tool-card" data-keywords="word character counter text writing">
+            <div class="card-header"><span class="card-title">📝 Word Counter</span><span class="tag">Writing</span></div>
+            <p class="card-desc">Count words and characters live as you type or paste.</p>
+            <textarea id="textInput" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+            <div class="stats-row">
+                <span>Words: <strong id="wordCount">0</strong></span>
+                <span>Characters: <strong id="charCount">0</strong></span>
+            </div>
+        </div>
+
+        <div class="card tool-card" data-keywords="age calculator birthday date daily">
+            <div class="card-header"><span class="card-title">🎂 Age Calculator</span><span class="tag">Daily</span></div>
+            <p class="card-desc">Find your exact age in years, months, and days.</p>
+            <input type="date" id="dobInput">
+            <button class="btn" onclick="calculateAge()">Calculate Age</button>
+            <div class="result-box" id="ageResult">Select your birth date</div>
+        </div>
+
+        <div class="card tool-card" data-keywords="discount price calculator shopping finance">
+            <div class="card-header"><span class="card-title">🏷️ Discount Calculator</span><span class="tag">Finance</span></div>
+            <p class="card-desc">Quickly check final price after discount while shopping.</p>
+            <div class="row-2">
+                <input type="number" id="origPrice" placeholder="Price (₹)">
+                <input type="number" id="discPercent" placeholder="Discount %">
+            </div>
+            <button class="btn" onclick="calculateDiscount()">Calculate Final Price</button>
+            <div class="result-box" id="discResult">Enter price & discount %</div>
+        </div>
+
+        <div id="no-results"><h3>No tools found</h3><p>Try searching for "password", "qr", "word", or "age".</p></div>
+    </main>
+    <footer>QuickKit — Made for useful little things. Static · Lightweight · Yours</footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme'); btn.textContent = '🌙 Dark';
+            } else {
+                body.setAttribute('data-theme', 'dark'); btn.textContent = '☀️ Light';
+            }
+        }
+        function filterTools() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.tool-card');
+            let count = 0;
+            cards.forEach(card => {
+                const match = card.getAttribute('data-keywords').includes(query) || card.querySelector('.card-title').innerText.toLowerCase().includes(query);
+                card.style.display = match ? 'flex' : 'none';
+                if (match) count++;
+            });
+            document.getElementById('no-results').style.display = count === 0 ? 'block' : 'none';
+        }
+        function generatePassword() {
+            const len = document.getElementById('passLen').value;
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";

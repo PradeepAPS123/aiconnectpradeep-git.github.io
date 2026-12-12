@@ -123,11 +123,14 @@
             const body = document.body;
             const btn = document.getElementById('themeBtn');
             if (body.getAttribute('data-theme') === 'dark') {
-                body.removeAttribute('data-theme'); btn.textContent = '🌙 Dark';
+                body.removeAttribute('data-theme');
+                btn.textContent = '🌙 Dark';
             } else {
-                body.setAttribute('data-theme', 'dark'); btn.textContent = '☀️ Light';
+                body.setAttribute('data-theme', 'dark');
+                btn.textContent = '☀️ Light';
             }
         }
+
         function filterTools() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const cards = document.querySelectorAll('.tool-card');
@@ -139,6 +142,6 @@
             });
             document.getElementById('no-results').style.display = count === 0 ? 'block' : 'none';
         }
+
         function generatePassword() {
             const len = document.getElementById('passLen').value;
-            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";

@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuickKit — Small tools, big convenience</title>
-<script src="https://cloudflare.com"></script>
 <style>
 :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--pri:#2563eb;--inp:#f1f5f9}
 [data-theme="dark"]{--bg:#0b0f19;--card:#111827;--text:#f8fafc;--muted:#94a3b8;--border:#1e293b;--pri:#3b82f6;--inp:#1e293b}
@@ -15,7 +14,7 @@ header{border-bottom:1px solid var(--border);background:var(--card);position:sti
 .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem}
 .badge{background:var(--pri);color:#fff;width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
 .actions{display:flex;gap:.5rem}
-input,textarea{width:100%;padding:.65rem;border-radius:8px;border:1px solid var(--border);background:var(--inp);color:var(--text);outline:none}
+input,textarea,select{width:100%;padding:.65rem;border-radius:8px;border:1px solid var(--border);background:var(--inp);color:var(--text);outline:none}
 .theme-btn{background:var(--inp);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;border-radius:8px;cursor:pointer;white-space:nowrap}
 .hero{max-width:1100px;margin:2rem auto 1rem;padding:0 1.5rem}
 .grid{max-width:1100px;margin:0 auto 3rem;padding:0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
@@ -27,7 +26,7 @@ input,textarea{width:100%;padding:.65rem;border-radius:8px;border:1px solid var(
 .btn-out{background:transparent;border:1px solid var(--border);color:var(--text)}
 .res{background:var(--inp);padding:.75rem;border-radius:8px;font-size:.9rem;font-weight:500;text-align:center;border:1px dashed var(--border);word-break:break-all}
 .row{display:flex;gap:.5rem}
-#qrcode{display:flex;justify-content:center}
+#no-res{display:none;text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1}
 footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -46,20 +45,27 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 </section>
 
 <main class="grid">
-<div class="card tool-card" data-k="password security">
-<div class="head"><span>🔐 Password Generator</span><span class="tag">Security</span></div>
-<p class="desc">Create strong passwords in one click.</p>
-<div class="row"><input type="number" id="passLen" value="14" min="6" max="32"><button class="btn" onclick="genPass()">Generate</button></div>
-<div class="res" id="passRes">Click Generate</div>
-<button class="btn btn-out" onclick="copyPass()">Copy Password</button>
+<div class="card tool-card" data-k="text to speech speak audio bolne wala">
+<div class="head"><span>🔊 Text to Speech</span><span class="tag">Audio</span></div>
+<p class="desc">Type any text in Hindi or English and listen to it aloud.</p>
+<textarea id="ttsTxt" rows="3" placeholder="Likhein jo aap sunna chahte hain..."></textarea>
+<div class="row">
+<select id="ttsLang">
+<option value="hi-IN">Hindi (India)</option>
+<option value="en-US">English (US)</option>
+</select>
+<button class="btn" onclick="speakText()">▶ Speak</button>
+<button class="btn btn-out" onclick="stopSpeak()" style="width:auto;padding:0 1rem">⏹</button>
+</div>
 </div>
 
-<div class="card tool-card" data-k="qr code link url">
-<div class="head"><span>📱 QR Code Generator</span><span class="tag">Utility</span></div>
-<p class="desc">Turn any link or text into a QR code.</p>
-<input type="text" id="qrText" placeholder="Enter URL or text...">
-<button class="btn" onclick="genQR()">Create QR Code</button>
-<div id="qrcode"></div>
+<div class="card tool-card" data-k="sticky notes todo list save memo">
+<div class="head"><span>📌 Sticky Notes</span><span class="tag">Productivity</span></div>
+<p class="desc">Write quick notes. Auto-saved safely in your browser.</p>
+<textarea id="noteBox" rows="4" placeholder="Apne zaroori notes ya kaam yahan likhein..." oninput="saveNote()"></textarea>
+<div class="row">
+<button class="btn btn-out" onclick="clearNote()">Clear Notes</button>
+</div>
 </div>
 
 <div class="card tool-card" data-k="word character counter text">
@@ -77,43 +83,49 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <div class="res" id="ageRes">Select your birth date</div>
 </div>
 
-<div class="card tool-card" data-k="discount price shopping">
-<div class="head"><span>🏷️ Discount Calculator</span><span class="tag">Finance</span></div>
-<p class="desc">Check final price after discount.</p>
-<div class="row"><input type="number" id="origP" placeholder="Price (₹)"><input type="number" id="discP" placeholder="Discount %"></div>
-<button class="btn" onclick="calcDisc()">Calculate Final Price</button>
-<div class="res" id="discRes">Enter price & discount %</div>
-</div>
+<div id="no-res"><h3>No tools found</h3><p>Try searching for "speech", "notes", "word", or "age".</p></div>
 </main>
 
 <footer>QuickKit — Made for useful little things.</footer>
 
 <script>
+window.onload=function(){
+var saved=localStorage.getItem('quickkit_note');
+if(saved)document.getElementById('noteBox').value=saved;
+};
+function saveNote(){
+localStorage.setItem('quickkit_note',document.getElementById('noteBox').value);
+}
+function clearNote(){
+if(confirm("Clear all saved notes?")){
+document.getElementById('noteBox').value="";
+localStorage.removeItem('quickkit_note');
+}
+}
+function speakText(){
+var t=document.getElementById('ttsTxt').value.trim();
+if(!t)return alert("Pehle kuch text likhein!");
+window.speechSynthesis.cancel();
+var msg=new SpeechSynthesisUtterance(t);
+msg.lang=document.getElementById('ttsLang').value;
+window.speechSynthesis.speak(msg);
+}
+function stopSpeak(){
+window.speechSynthesis.cancel();
+}
 function toggleTheme(){
 var b=document.body,btn=document.getElementById('themeBtn');
 if(b.getAttribute('data-theme')==='dark'){b.removeAttribute('data-theme');btn.innerText='🌙 Dark';}
 else{b.setAttribute('data-theme','dark');btn.innerText='☀️ Light';}
 }
 function filterTools(){
-var q=document.getElementById('searchInput').value.toLowerCase();
+var q=document.getElementById('searchInput').value.toLowerCase(),cnt=0;
 document.querySelectorAll('.tool-card').forEach(function(c){
-c.style.display=(c.getAttribute('data-k').includes(q)||c.innerText.toLowerCase().includes(q))?'flex':'none';
+var show=(c.getAttribute('data-k').includes(q)||c.innerText.toLowerCase().includes(q));
+c.style.display=show?'flex':'none';
+if(show)cnt++;
 });
-}
-function genPass(){
-var len=document.getElementById('passLen').value,ch="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*",p="";
-for(var i=0;i<len;i++)p+=ch.charAt(Math.floor(Math.random()*ch.length));
-document.getElementById('passRes').innerText=p;
-}
-function copyPass(){
-var t=document.getElementById('passRes').innerText;
-if(t!=="Click Generate"){navigator.clipboard.writeText(t);alert("Copied: "+t);}
-}
-function genQR(){
-var t=document.getElementById('qrText').value.trim(),box=document.getElementById('qrcode');
-box.innerHTML="";
-if(!t)return alert("Enter link or text first!");
-new QRCode(box,{text:t,width:130,height:130});
+document.getElementById('no-res').style.display=cnt===0?'block':'none';
 }
 function cntWords(){
 var v=document.getElementById('txtInp').value;
@@ -129,12 +141,6 @@ var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDa
 if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();}
 if(m<0){y--;m+=12;}
 document.getElementById('ageRes').innerText=y+" Years, "+m+" Months, "+d+" Days";
-}
-function calcDisc(){
-var p=parseFloat(document.getElementById('origP').value),d=parseFloat(document.getElementById('discP').value);
-if(isNaN(p)||isNaN(d))return;
-var s=(p*d)/100;
-document.getElementById('discRes').innerText="Pay: ₹"+(p-s).toFixed(2)+" (Saved: ₹"+s.toFixed(2)+")";
 }
 </script>
 </body>

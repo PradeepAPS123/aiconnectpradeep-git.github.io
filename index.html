@@ -8,16 +8,7 @@
 :root{--bg:#f8fafc;--card:rgba(255,255,255,0.92);--text:#0f172a;--muted:#475569;--border:#cbd5e1;--pri:#2563eb;--inp:#f1f5f9}
 [data-theme="dark"]{--bg:#0b0f19;--card:rgba(17,24,39,0.88);--text:#f8fafc;--muted:#94a3b8;--border:#1e293b;--pri:#3b82f6;--inp:#1e293b}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-
-body{
-  background: var(--bg) url('bg.jpg') no-repeat center center fixed;
-  background-size: cover;
-  color:var(--text);
-  transition:.3s;
-  line-height:1.5;
-  min-height:100vh;
-}
-
+body{background:var(--bg) url('bg.jpg') no-repeat center center fixed;background-size:cover;color:var(--text);transition:.3s;line-height:1.5;min-height:100vh}
 header{border-bottom:1px solid var(--border);background:var(--card);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
 .nav{max-width:1100px;margin:auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem}
@@ -25,7 +16,6 @@ header{border-bottom:1px solid var(--border);background:var(--card);backdrop-fil
 .actions{display:flex;gap:.5rem}
 input,textarea,select{width:100%;padding:.65rem;border-radius:8px;border:1px solid var(--border);background:var(--inp);color:var(--text);outline:none}
 .theme-btn{background:var(--inp);border:1px solid var(--border);color:var(--text);padding:.5rem .8rem;border-radius:8px;cursor:pointer;white-space:nowrap}
-
 .hero{max-width:1100px;margin:2rem auto 1rem;padding:0 1.5rem}
 .grid{max-width:1100px;margin:0 auto 3rem;padding:0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5rem}
 .card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:.9rem}
@@ -36,18 +26,14 @@ input,textarea,select{width:100%;padding:.65rem;border-radius:8px;border:1px sol
 .btn-out{background:transparent;border:1px solid var(--border);color:var(--text)}
 .res{background:var(--inp);padding:.75rem;border-radius:8px;font-size:.9rem;font-weight:500;text-align:center;border:1px dashed var(--border);word-break:break-all}
 .row{display:flex;gap:.5rem}
-
-/* Expense Tracker Styles */
 .bal-box{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center;background:var(--inp);padding:.65rem;border-radius:8px;border:1px solid var(--border)}
 .bal-item small{font-size:.7rem;color:var(--muted);display:block}
 .bal-item b{font-size:.95rem}
-.inc-txt{color:#10b981}
-.exp-txt{color:#ef4444}
+.inc-txt{color:#10b981}.exp-txt{color:#ef4444}
 .tx-list{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:.4rem}
 .tx-item{display:flex;justify-content:space-between;align-items:center;background:var(--inp);padding:.5rem .75rem;border-radius:6px;font-size:.85rem;border-left:4px solid #10b981}
 .tx-item.exp{border-left-color:#ef4444}
 .del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-weight:bold;margin-left:.5rem;font-size:1rem}
-
 #no-res{display:none;text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1}
 footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
 </style>
@@ -67,54 +53,42 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 </section>
 
 <main class="grid">
-<!-- Tool 1: Daily Expense & Income Tracker -->
 <div class="card tool-card" data-k="expense income daily kharcha hisab budget money">
 <div class="head"><span>💰 Daily Kharcha / Income</span><span class="tag">Finance</span></div>
 <div class="bal-box">
-  <div class="bal-item"><small>Balance</small><b id="totBal">₹0</b></div>
-  <div class="bal-item"><small>Income</small><b class="inc-txt" id="totInc">₹0</b></div>
-  <div class="bal-item"><small>Expense</small><b class="exp-txt" id="totExp">₹0</b></div>
+<div class="bal-item"><small>Balance</small><b id="totBal">₹0</b></div>
+<div class="bal-item"><small>Income</small><b class="inc-txt" id="totInc">₹0</b></div>
+<div class="bal-item"><small>Expense</small><b class="exp-txt" id="totExp">₹0</b></div>
 </div>
 <div class="row">
-  <input type="text" id="txName" placeholder="Detail (e.g. Chai, Salary)">
-  <input type="number" id="txAmt" placeholder="Amount ₹" style="max-width:110px">
+<input type="text" id="txName" placeholder="Detail (e.g. Salary)">
+<input type="number" id="txAmt" placeholder="Amount ₹" style="max-width:110px">
 </div>
 <div class="row">
-  <select id="txType">
-    <option value="exp">➖ Expense (Kharcha)</option>
-    <option value="inc">➕ Income (Kamai)</option>
-  </select>
-  <button class="btn" onclick="addTx()">Add</button>
+<select id="txType"><option value="exp">➖ Expense</option><option value="inc">➕ Income</option></select>
+<button class="btn" onclick="addTx()">Add</button>
 </div>
 <div class="tx-list" id="txList"></div>
 </div>
 
-<!-- Tool 2: Text to Speech -->
-<div class="card tool-card" data-k="text to speech speak audio bolne wala">
+  <div class="card tool-card" data-k="text to speech speak audio bolne wala">
 <div class="head"><span>🔊 Text to Speech</span><span class="tag">Audio</span></div>
 <p class="desc">Type any text in Hindi or English and listen to it aloud.</p>
 <textarea id="ttsTxt" rows="3" placeholder="Likhein jo aap sunna chahte hain..."></textarea>
 <div class="row">
-<select id="ttsLang">
-<option value="hi-IN">Hindi (India)</option>
-<option value="en-US">English (US)</option>
-</select>
+<select id="ttsLang"><option value="hi-IN">Hindi (India)</option><option value="en-US">English (US)</option></select>
 <button class="btn" onclick="speakText()">▶ Speak</button>
 <button class="btn btn-out" onclick="stopSpeak()" style="width:auto;padding:0 1rem">⏹</button>
 </div>
 </div>
 
-<!-- Tool 3: Sticky Notes -->
 <div class="card tool-card" data-k="sticky notes todo list save memo">
 <div class="head"><span>📌 Sticky Notes</span><span class="tag">Productivity</span></div>
 <p class="desc">Write quick notes. Auto-saved safely in your browser.</p>
 <textarea id="noteBox" rows="4" placeholder="Apne zaroori notes ya kaam yahan likhein..." oninput="saveNote()"></textarea>
-<div class="row">
-<button class="btn btn-out" onclick="clearNote()">Clear Notes</button>
-</div>
+<div class="row"><button class="btn btn-out" onclick="clearNote()">Clear Notes</button></div>
 </div>
 
-<!-- Tool 4: Word Counter -->
 <div class="card tool-card" data-k="word character counter text">
 <div class="head"><span>📝 Word Counter</span><span class="tag">Writing</span></div>
 <p class="desc">Count words and characters live.</p>
@@ -122,7 +96,6 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <div class="res">Words: <b id="wCnt">0</b> | Characters: <b id="cCnt">0</b></div>
 </div>
 
-<!-- Tool 5: Age Calculator -->
 <div class="card tool-card" data-k="age calculator birthday date">
 <div class="head"><span>🎂 Age Calculator</span><span class="tag">Daily</span></div>
 <p class="desc">Find your exact age in years, months, and days.</p>
@@ -137,58 +110,48 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:v
 <footer>QuickKit — Made for useful little things.</footer>
 
 <script>
-let txData = JSON.parse(localStorage.getItem('quickkit_tx')) || [];
-
+let txData=JSON.parse(localStorage.getItem('quickkit_tx'))||[];
 window.onload=function(){
-var saved=localStorage.getItem('quickkit_note');
-if(saved)document.getElementById('noteBox').value=saved;
+var s=localStorage.getItem('quickkit_note');
+if(s)document.getElementById('noteBox').value=s;
 renderTx();
 };
-
 function addTx(){
-var name=document.getElementById('txName').value.trim();
-var amt=parseFloat(document.getElementById('txAmt').value);
-var type=document.getElementById('txType').value;
-if(!name || isNaN(amt) || amt<=0) return alert("Detail aur sahi amount dalein!");
-var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-txData.unshift({id:Date.now(),name:name,amt:amt,type:type,date:date});
+var n=document.getElementById('txName').value.trim(),a=parseFloat(document.getElementById('txAmt').value),t=document.getElementById('txType').value;
+if(!n||isNaN(a)||a<=0)return alert("Detail aur sahi amount dalein!");
+var d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+txData.unshift({id:Date.now(),name:n,amt:a,type:t,date:d});
 localStorage.setItem('quickkit_tx',JSON.stringify(txData));
-document.getElementById('txName').value="";
-document.getElementById('txAmt').value="";
+document.getElementById('txName').value="";document.getElementById('txAmt').value="";
 renderTx();
 }
-
 function delTx(id){
-txData=txData.filter(t=>t.id!==id);
+txData=txData.filter(function(x){return x.id!==id});
 localStorage.setItem('quickkit_tx',JSON.stringify(txData));
 renderTx();
 }
-
 function renderTx(){
-var list=document.getElementById('txList');
-list.innerHTML="";
+var l=document.getElementById('txList');l.innerHTML="";
 var inc=0,exp=0;
-txData.forEach(t=>{
-if(t.type==='inc') inc+=t.amt; else exp+=t.amt;
+txData.forEach(function(t){
+if(t.type==='inc')inc+=t.amt;else exp+=t.amt;
 var div=document.createElement('div');
 div.className='tx-item '+(t.type==='exp'?'exp':'');
-div.innerHTML=`<span><b>${t.name}</b> <small style="color:var(--muted)">(${t.date})</small></span><span><b class="${t.type==='inc'?'inc-txt':'exp-txt'}">${t.type==='inc'?'+':'-'}₹${t.amt}</b><button class="del-btn" onclick="delTx(${t.id})">×</button></span>`;
-list.appendChild(div);
+div.innerHTML='<span><b>'+t.name+'</b> <small style="color:var(--muted)">('+t.date+')</small></span><span><b class="'+(t.type==='inc'?'inc-txt':'exp-txt')+'">'+(t.type==='inc'?'+':'-')+'₹'+t.amt+'</b><button class="del-btn" onclick="delTx('+t.id+')">×</button></span>';
+l.appendChild(div);
 });
 document.getElementById('totInc').innerText='₹'+inc;
 document.getElementById('totExp').innerText='₹'+exp;
 document.getElementById('totBal').innerText='₹'+(inc-exp);
 }
-
 function saveNote(){localStorage.setItem('quickkit_note',document.getElementById('noteBox').value);}
 function clearNote(){if(confirm("Clear all saved notes?")){document.getElementById('noteBox').value="";localStorage.removeItem('quickkit_note');}}
 function speakText(){
 var t=document.getElementById('ttsTxt').value.trim();
 if(!t)return alert("Pehle kuch text likhein!");
 window.speechSynthesis.cancel();
-var msg=new SpeechSynthesisUtterance(t);
-msg.lang=document.getElementById('ttsLang').value;
-window.speechSynthesis.speak(msg);
+var m=new SpeechSynthesisUtterance(t);m.lang=document.getElementById('ttsLang').value;
+window.speechSynthesis.speak(m);
 }
 function stopSpeak(){window.speechSynthesis.cancel();}
 function toggleTheme(){
@@ -200,6 +163,25 @@ function filterTools(){
 var q=document.getElementById('searchInput').value.toLowerCase(),cnt=0;
 document.querySelectorAll('.tool-card').forEach(function(c){
 var show=(c.getAttribute('data-k').includes(q)||c.innerText.toLowerCase().includes(q));
-c.style.display=show?'flex':'none';
-if(show)cnt++;
+c.style.display=show?'flex':'none';if(show)cnt++;
 });
+document.getElementById('no-res').style.display=cnt===0?'block':'none';
+}
+function cntWords(){
+var v=document.getElementById('txtInp').value;
+document.getElementById('wCnt').innerText=v.trim()?v.trim().split(/\s+/).length:0;
+document.getElementById('cCnt').innerText=v.length;
+}
+function calcAge(){
+var v=document.getElementById('dobInp').value;
+if(!v)return alert("Please select birth date!");
+var d1=new Date(v),d2=new Date();
+if(d1>d2){document.getElementById('ageRes').innerText="Future date! Select past birth date.";return;}
+var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+document.getElementById('ageRes').innerText=y+" Years, "+m+" Months, "+d+" Days";
+}
+</script>
+</body>
+</html>
